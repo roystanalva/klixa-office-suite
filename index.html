@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klixa Office Suite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">K</span>
+        <span class="logo-text">Klixa Office Suite</span>
+      </div>
+    </header>
+
+    <!-- Desktop -->
+    <div class="desktop" id="desktop">
+      <div class="app-grid">
+        <div class="app-tile" data-app="word">
+          <div class="app-icon word-icon">W</div>
+          <span class="app-name">Word</span>
+        </div>
+        <div class="app-tile" data-app="pdf">
+          <div class="app-icon pdf-icon">PDF</div>
+          <span class="app-name">PDF</span>
+        </div>
+        <div class="app-tile" data-app="excel">
+          <div class="app-icon excel-icon">X</div>
+          <span class="app-name">Excel</span>
+        </div>
+        <div class="app-tile" data-app="powerpoint">
+          <div class="app-icon ppt-icon">P</div>
+          <span class="app-name">PowerPoint</span>
+        </div>
+        <div class="app-tile" data-app="notepad">
+          <div class="app-icon notepad-icon">N</div>
+          <span class="app-name">Notepad</span>
+        </div>
+        <div class="app-tile" data-app="outlook">
+          <div class="app-icon outlook-icon">O</div>
+          <span class="app-name">Outlook</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Word Editor -->
+    <div class="editor-view" id="word-view">
+      <div class="editor-toolbar">
+        <button class="back-btn" data-back="word">← Back</button>
+        <span class="editor-title">Klixa Word</span>
+        <div class="toolbar-group">
+          <button class="tool-btn" data-cmd="bold"><b>B</b></button>
+          <button class="tool-btn" data-cmd="italic"><i>I</i></button>
+          <button class="tool-btn" data-cmd="underline"><u>U</u></button>
+          <button class="tool-btn" data-cmd="strikeThrough"><s>S</s></button>
+          <span class="separator"></span>
+          <select class="tool-select" data-cmd="formatBlock">
+            <option value="p">Paragraph</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+            <option value="h4">Heading 4</option>
+          </select>
+          <select class="tool-select" data-cmd="fontSize">
+            <option value="3">14px</option>
+            <option value="2">10px</option>
+            <option value="4">18px</option>
+            <option value="5">24px</option>
+            <option value="6">32px</option>
+            <option value="7">48px</option>
+          </select>
+          <span class="separator"></span>
+          <button class="tool-btn" data-cmd="justifyLeft">⫷</button>
+          <button class="tool-btn" data-cmd="justifyCenter">⫿</button>
+          <button class="tool-btn" data-cmd="justifyRight">⫸</button>
+          <button class="tool-btn" data-cmd="justifyFull">☰</button>
+          <span class="separator"></span>
+          <button class="tool-btn" data-cmd="insertOrderedList">OL</button>
+          <button class="tool-btn" data-cmd="insertUnorderedList">UL</button>
+          <span class="separator"></span>
+          <input type="color" class="color-picker" data-cmd="foreColor" value="#000000">
+          <button class="tool-btn" data-cmd="removeFormat">✕</button>
+        </div>
+      </div>
+      <div class="editor-content" id="word-editor" contenteditable="true"></div>
+    </div>
+
+    <!-- PDF Viewer -->
+    <div class="editor-view" id="pdf-view">
+      <div class="editor-toolbar">
+        <button class="back-btn" data-back="pdf">← Back</button>
+        <span class="editor-title">Klixa PDF Viewer</span>
+        <div class="toolbar-group">
+          <button class="tool-btn" id="pdf-load">Load PDF</button>
+          <input type="file" id="pdf-file-input" accept=".pdf" style="display:none">
+          <span class="separator"></span>
+          <button class="tool-btn" id="pdf-prev">◀</button>
+          <span id="pdf-page-info">Page 0 of 0</span>
+          <button class="tool-btn" id="pdf-next">▶</button>
+          <span class="separator"></span>
+          <button class="tool-btn" id="pdf-zoom-in">+</button>
+          <button class="tool-btn" id="pdf-zoom-out">-</button>
+        </div>
+      </div>
+      <div class="pdf-container">
+        <canvas id="pdf-canvas"></canvas>
+        <div class="pdf-placeholder">Load a PDF file to view it here</div>
+      </div>
+    </div>
+
+    <!-- Excel Spreadsheet -->
+    <div class="editor-view" id="excel-view">
+      <div class="editor-toolbar">
+        <button class="back-btn" data-back="excel">← Back</button>
+        <span class="editor-title">Klixa Excel</span>
+        <div class="toolbar-group">
+          <button class="tool-btn" data-cmd="bold"><b>B</b></button>
+          <button class="tool-btn" data-cmd="italic"><i>I</i></button>
+          <button class="tool-btn" data-cmd="underline"><u>U</u></button>
+          <span class="separator"></span>
+          <input type="color" class="color-picker" id="cell-bg-color" value="#ffffff" title="Cell background">
+          <input type="color" class="color-picker" id="cell-text-color" value="#000000" title="Text color">
+          <span class="separator"></span>
+          <button class="tool-btn" id="add-row">+ Row</button>
+          <button class="tool-btn" id="add-col">+ Col</button>
+          <button class="tool-btn" id="del-row">- Row</button>
+          <button class="tool-btn" id="del-col">- Col</button>
+          <span class="separator"></span>
+          <input type="text" class="formula-bar" id="formula-bar" placeholder="Formula bar">
+        </div>
+      </div>
+      <div class="spreadsheet-container">
+        <table id="spreadsheet" class="spreadsheet"></table>
+      </div>
+    </div>
+
+    <!-- PowerPoint -->
+    <div class="editor-view" id="powerpoint-view">
+      <div class="editor-toolbar">
+        <button class="back-btn" data-back="powerpoint">← Back</button>
+        <span class="editor-title">Klixa PowerPoint</span>
+        <div class="toolbar-group">
+          <button class="tool-btn" id="add-slide">+ Slide</button>
+          <button class="tool-btn" id="del-slide">- Slide</button>
+          <span class="separator"></span>
+          <select class="tool-select" id="slide-layout">
+            <option value="title">Title Slide</option>
+            <option value="title-content">Title + Content</option>
+            <option value="blank">Blank</option>
+          </select>
+          <span class="separator"></span>
+          <input type="color" class="color-picker" id="slide-bg-color" value="#ffffff" title="Slide background">
+          <button class="tool-btn" data-cmd="bold"><b>B</b></button>
+          <button class="tool-btn" data-cmd="italic"><i>I</i></button>
+          <button class="tool-btn" data-cmd="underline"><u>U</u></button>
+        </div>
+      </div>
+      <div class="presentation-container">
+        <div class="slides-panel" id="slides-panel"></div>
+        <div class="slide-editor">
+          <div class="slide-canvas" id="slide-canvas" contenteditable="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notepad -->
+    <div class="editor-view" id="notepad-view">
+      <div class="editor-toolbar">
+        <button class="back-btn" data-back="notepad">← Back</button>
+        <span class="editor-title">Klixa Notepad</span>
+        <div class="toolbar-group">
+          <span class="word-count" id="word-count">0 words | 0 chars</span>
+          <span class="separator"></span>
+          <button class="tool-btn" id="wrap-toggle">Word Wrap: On</button>
+          <select class="tool-select" id="notepad-font">
+            <option value="Consolas">Consolas</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Arial">Arial</option>
+            <option value="Times New Roman">Times New Roman</option>
+          </select>
+          <input type="number" class="tool-input" id="notepad-font-size" value="14" min="8" max="72">
+        </div>
+      </div>
+      <div class="notepad-editor">
+        <textarea id="notepad-text" spellcheck="false"></textarea>
+        <div class="line-numbers" id="line-numbers"></div>
+      </div>
+    </div>
+
+    <!-- Outlook -->
+    <div class="editor-view" id="outlook-view">
+      <div class="editor-toolbar">
+        <button class="back-btn" data-back="outlook">← Back</button>
+        <span class="editor-title">Klixa Outlook</span>
+        <div class="toolbar-group">
+          <button class="tool-btn" id="compose-btn">✉ Compose</button>
+          <button class="tool-btn" id="refresh-btn">⟳ Refresh</button>
+        </div>
+      </div>
+      <div class="outlook-container">
+        <div class="outlook-sidebar">
+          <div class="folder-list">
+            <div class="folder-item active" data-folder="inbox">📥 Inbox</div>
+            <div class="folder-item" data-folder="sent">📤 Sent</div>
+            <div class="folder-item" data-folder="drafts">📝 Drafts</div>
+            <div class="folder-item" data-folder="trash">🗑 Trash</div>
+          </div>
+        </div>
+        <div class="outlook-emails" id="email-list">
+          <div class="email-empty">No emails to display</div>
+        </div>
+        <div class="outlook-compose" id="compose-view" style="display:none">
+          <div class="compose-header">
+            <input type="text" class="compose-input" id="compose-to" placeholder="To:">
+            <input type="text" class="compose-input" id="compose-subject" placeholder="Subject:">
+          </div>
+          <textarea class="compose-body" id="compose-body" placeholder="Write your message..."></textarea>
+          <div class="compose-actions">
+            <button class="tool-btn" id="send-btn">📤 Send</button>
+            <button class="tool-btn" id="discard-btn">🗑 Discard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
